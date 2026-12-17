@@ -1,9 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grian3D — 3D Portfolio</title>
+  <title>Grian3D — Webtoon 3D Background Portfolio</title>
   <!-- Google Fonts & FontAwesome Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -53,6 +54,7 @@
       max-width: 1180px;
       margin: 0 auto;
       display: flex;
+      justify-content: space-background;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
@@ -67,42 +69,138 @@
       -webkit-text-fill-color: transparent;
       text-decoration: none;
     }
-    nav { display: flex; gap: 18px; align-items: center; }
+    nav { display: flex; gap: 24px; align-items: center; }
     nav a {
       color: var(--muted);
       text-decoration: none;
       font-size: 0.9rem;
-      font-weight: 500;
+      font-weight: 600;
       transition: 0.2s;
+      cursor: pointer;
     }
-    nav a:hover { color: var(--accent-hover); }
+    nav a:hover, nav a.active { color: var(--accent-hover); }
 
-    /* Hero */
+    /* Main Container Views */
+    .view-section {
+      display: none;
+    }
+    .view-section.active-view {
+      display: block;
+    }
+
+    /* Hero & 3D Viewer Utama (Sajian Utama) */
     .hero {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 64px 24px 36px;
+      padding: 40px 24px 24px;
       text-align: center;
     }
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-size: clamp(2rem, 4vw, 2.8rem);
       font-weight: 800;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       background: var(--accent-grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero p {
-      max-width: 600px;
+      max-width: 650px;
       margin: 0 auto;
       color: var(--muted);
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
-    /* Filter Menu (Hanya 3 Tombol dengan Icon) */
+    .viewer-container {
+      max-width: 1180px;
+      margin: 0 auto 64px;
+      padding: 0 24px;
+    }
+
+    .viewer-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #090d16;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(6, 182, 212, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Area ceplok 3D Viewer (iframe / canvas / placeholder interaktif) */
+    .viewer-iframe-wrapper {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+    }
+    
+    .viewer-placeholder {
+      text-align: center;
+      z-index: 2;
+      padding: 20px;
+      pointer-events: none;
+    }
+    .viewer-placeholder i {
+      font-size: 3.5rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+      animation: floatIcon 3s ease-in-out infinite;
+    }
+    .viewer-placeholder h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .viewer-placeholder p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .viewer-controls {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+    .ctrl-btn {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-btn:hover {
+      background: var(--accent);
+      color: #0b0f19;
+      border-color: var(--accent);
+    }
+
+    /* Filter Menu untuk Menu Lainnya */
     .filter-bar {
       max-width: 1180px;
-      margin: 0 auto 32px;
+      margin: 40px auto 32px;
       padding: 0 24px;
       display: flex;
       justify-content: center;
@@ -260,176 +358,32 @@
 
   <header>
     <div class="nav-inner">
-      <a href="#" class="logo">GRIAN3D</a>
+      <a href="#" class="logo" onclick="switchView('home', event)">GRIAN3D</a>
       <nav>
-        <a href="#portfolio">Karya</a>
+        <a id="nav-home" class="active" onclick="switchView('home', event)">Sajian Utama (3D Background)</a>
+        <a id="nav-portfolio" onclick="switchView('portfolio', event)">Keluarga Menu Lain</a>
         <a href="#contact">Kontak</a>
       </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <h1>3D Artist Portfolio</h1>
-    <p>Kumpulan karya 3D Animasi, 3D Printing, dan 3D Rendering — dibuat dengan Blender untuk animasi, produk, dan visualisasi.</p>
-  </section>
+  <!-- VIEW 1: SAJIAN UTAMA (3D BACKGROUND VIEWER) -->
+  <div id="view-home" class="view-section active-view">
+    <section class="hero">
+      <h1>Webtoon 3D Background Showcase</h1>
+      <p>Sajian utama karya 3D Background artist untuk webtoon interaktif dan komik digital. Jelajahi detail pemandangan 3D secara langsung di bawah ini.</p>
+    </section>
 
-  <!-- Menu Pilihan Kategori (Tepat 3 Tombol dengan Icon) -->
-  <div class="filter-bar" id="portfolio">
-    <button class="filter-btn active" data-filter="animasi">
-      <i class="fa-solid fa-clapperboard"></i> Animasi 3D
-    </button>
-    <button class="filter-btn" data-filter="print">
-      <i class="fa-solid fa-cube"></i> Print 3D
-    </button>
-    <button class="filter-btn" data-filter="render">
-      <i class="fa-solid fa-image"></i> Render 3D
-    </button>
-  </div>
+    <div class="viewer-container">
+      <div class="viewer-box">
+        <!-- Tempat ceplok 3D Viewer (Ganti/isikan iframe Sketchfab, Spline, atau Canvas Three.js kamu di sini) -->
+        <div class="viewer-iframe-wrapper">
+          <!-- CONTOH IFRAME SKETCHFAB (Bisa diganti source 3D viewer kamu sendiri): -->
+          <!-- <iframe title="Webtoon Background" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" src="URL_EMBED_3D_KAMU_DISINI" style="width:100%;height:100%;border:none;"></iframe> -->
+        </div>
 
-  <!-- Grid Karya Portfolio -->
-  <section class="gallery" id="gallery">
-
-    <!-- Item 3D Animasi -->
-    <article class="card" data-category="animasi" data-title="Product Campaign Animation" data-desc="Animasi 3D produk siap tayang untuk kebutuhan kampanye media sosial dan komersial.">
-      <div class="thumb">
-        <span class="tag">Animasi 3D</span>
-        <img src="https://placehold.co/800x500/111827/06b6d4?text=3D+Animasi+01" alt="3D Animasi 01" />
-      </div>
-      <div class="card-body">
-        <h3>Product Campaign Animation</h3>
-        <p>Animasi produk & motion showcase di Blender.</p>
-      </div>
-    </article>
-
-    <article class="card" data-category="animasi" data-title="Turntable Character Showcase" data-desc="Animasi putar karakter dan rigging sederhana untuk presentasi aset 3D.">
-      <div class="thumb">
-        <span class="tag">Animasi 3D</span>
-        <img src="https://placehold.co/800x500/1f2937/22d3ee?text=3D+Animasi+02" alt="3D Animasi 02" />
-      </div>
-      <div class="card-body">
-        <h3>Turntable Character Showcase</h3>
-        <p>Presentasi animasi karakter & pencahayaan studio.</p>
-      </div>
-    </article>
-
-    <!-- Item 3D Print -->
-    <article class="card" data-category="print" data-title="Custom Mask 3D Print" data-desc="Model topeng high-detail yang sudah dioptimasi manifold & siap cetak untuk 3D printer resin/FDM.">
-      <div class="thumb">
-        <span class="tag">Print 3D</span>
-        <img src="https://placehold.co/800x500/0d1117/06b6d4?text=3D+Print+01" alt="3D Print 01" />
-      </div>
-      <div class="card-body">
-        <h3>Custom Mask 3D Print</h3>
-        <p>Sculpting & optimasi STL siap cetak.</p>
-      </div>
-    </article>
-
-    <article class="card" data-category="print" data-title="Miniature Props & Diorama" data-desc="Aset miniatur bangunan dan properti dengan ketebalan dinding presisi untuk kebutuhan cetak fisik.">
-      <div class="thumb">
-        <span class="tag">Print 3D</span>
-        <img src="https://placehold.co/800x500/161e2e/22d3ee?text=3D+Print+02" alt="3D Print 02" />
-      </div>
-      <div class="card-body">
-        <h3>Miniature Props & Diorama</h3>
-        <p>Model hard-surface presisi skala miniatur.</p>
-      </div>
-    </article>
-
-    <!-- Item 3D Render -->
-    <article class="card" data-category="render" data-title="Stylized Building Environment" data-desc="Render lingkungan dan bangunan bergaya stylized menggunakan cel-shading & line art di Blender.">
-      <div class="thumb">
-        <span class="tag">Render 3D</span>
-        <img src="https://placehold.co/800x500/111827/06b6d4?text=3D+Render+01" alt="3D Render 01" />
-      </div>
-      <div class="card-body">
-        <h3>Stylized Building Environment</h3>
-        <p>Arsitektur stylized & pencahayaan dramatis.</p>
-      </div>
-    </article>
-
-    <article class="card" data-category="render" data-title="Hard-Surface Product Render" data-desc="Render produk realistis dengan tekstur PBR, refleksi tajam, dan komposisi studio.">
-      <div class="thumb">
-        <span class="tag">Render 3D</span>
-        <img src="https://placehold.co/800x500/1f2937/22d3ee?text=3D+Render+02" alt="3D Render 02" />
-      </div>
-      <div class="card-body">
-        <h3>Hard-Surface Product Render</h3>
-        <p>Visualisasi produk & studio lighting.</p>
-      </div>
-    </article>
-
-  </section>
-
-  <!-- Modal Lightbox -->
-  <div class="modal" id="previewModal">
-    <div class="modal-content">
-      <button class="modal-close" id="modalClose">&times;</button>
-      <img src="" alt="" class="modal-img" id="modalImg" />
-      <div class="modal-info">
-        <h3 id="modalTitle"></h3>
-        <p id="modalDesc"></p>
-      </div>
-    </div>
-  </div>
-
-  <footer id="contact">
-    <p>&copy; 2026 Grian3D &bull; 3D Artist & Modeler &bull; <a href="https://instagram.com/Grianr1" target="_blank">@Grianr1</a></p>
-  </footer>
-
-  <script>
-    // Filter Kategori (Default tombol pertama aktif)
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.card');
-
-    // Set initial filter state based on active button
-    const activeFilterBtn = document.querySelector('.filter-btn.active');
-    if (activeFilterBtn) {
-      const initialFilter = activeFilterBtn.dataset.filter;
-      cards.forEach(card => {
-        if (card.dataset.category === initialFilter) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    }
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-
-        cards.forEach(card => {
-          if (card.dataset.category === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      });
-    });
-
-    // Modal Preview
-    const modal = document.getElementById('previewModal');
-    const modalImg = document.getElementById('modalImg');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalDesc = document.getElementById('modalDesc');
-    const modalClose = document.getElementById('modalClose');
-
-    cards.forEach(card => {
-      card.addEventListener('click', () => {
-        modalImg.src = card.querySelector('img').src;
-        modalTitle.textContent = card.dataset.title;
-        modalDesc.textContent = card.dataset.desc;
-        modal.classList.add('open');
-      });
-    });
-
-    modalClose.addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', e => {
-      if (e.target === modal) modal.classList.remove('open');
-    });
-  </script>
-</body>
-</html>
+        <!-- Placeholder Interaktif (Hapus/Komentari jika iframe 3D sudah dipasang) -->
+        <div class="viewer-placeholder">
+          <i class="fa-solid fa-cube"></i>
+          <h3>3D Viewer Siap Diisi</h3>
+          <p>Pasang asset 3D Webtoon Background hasil kary
