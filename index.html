@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Self-Evolving Web — Black & Gold Edition</title>
+  <title>Self-Evolving AI Web — Black & Gold</title>
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #050505 0%, #120f08 35%, #2a1f0a 70%, #090909 100%);
-      --panel: rgba(18, 15, 10, 0.88);
-      --panel-hover: rgba(38, 30, 16, 0.92);
+      --panel: rgba(18, 15, 10, 0.9);
+      --panel-hover: rgba(38, 30, 16, 0.95);
       --border: rgba(212, 175, 55, 0.35);
       --text: #f5efe0;
       --muted: #b8a67c;
@@ -29,7 +29,6 @@
       position: relative;
     }
 
-    /* Efek kilau emas halus di background */
     body::before {
       content: "";
       position: fixed;
@@ -40,8 +39,8 @@
       z-index: -1;
     }
 
-    .container { max-width: 1100px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
     h1 {
       font-size: 1.45rem;
       display: flex;
@@ -72,22 +71,22 @@
     }
     .card h2 { font-size: 1rem; margin-bottom: 12px; color: var(--accent-hover); letter-spacing: 0.3px; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .main-grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; }
-    @media (max-width: 850px) { .main-grid { grid-template-columns: 1fr; } }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .main-grid { display: grid; grid-template-columns: 330px 1fr; gap: 16px; }
+    @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
 
     label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    input[type="text"], input[type="password"], textarea {
+    input[type="text"], input[type="password"], textarea, select {
       width: 100%;
       background: rgba(8, 7, 5, 0.9);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 9px 11px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       outline: none;
     }
-    input:focus, textarea:focus { border-color: var(--accent-hover); box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2); }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent-hover); box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2); }
 
     button {
       background: var(--accent-grad);
@@ -96,7 +95,7 @@
       padding: 9px 14px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
       transition: 0.15s;
     }
@@ -109,35 +108,30 @@
     }
     .btn-secondary:hover { background: rgba(212, 175, 55, 0.18); }
     .btn-danger { background: var(--danger); color: white; }
-    .btn-success { background: var(--accent-grad); color: #0b0904; }
     .btn-sm { padding: 5px 9px; font-size: 0.75rem; }
 
     .dropzone {
       border: 2px dashed rgba(212, 175, 55, 0.5);
       border-radius: 10px;
-      padding: 20px;
+      padding: 18px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
       transition: 0.2s;
       margin-bottom: 10px;
       background: rgba(212, 175, 55, 0.04);
     }
-    .dropzone.dragover {
-      border-color: var(--accent-hover);
-      background: rgba(212, 175, 55, 0.14);
-      color: var(--text);
-    }
+    .dropzone.dragover { border-color: var(--accent-hover); background: rgba(212, 175, 55, 0.14); color: var(--text); }
 
-    .file-list { list-style: none; max-height: 420px; overflow-y: auto; }
+    .file-list { list-style: none; max-height: 280px; overflow-y: auto; }
     .file-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 8px 10px;
       border-bottom: 1px solid rgba(212, 175, 55, 0.18);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       gap: 8px;
     }
     .file-item:last-child { border-bottom: none; }
@@ -145,72 +139,104 @@
     .file-actions { display: flex; gap: 5px; }
 
     textarea.code-editor {
-      min-height: 360px;
+      min-height: 260px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       line-height: 1.5;
       resize: vertical;
     }
 
-    .status {
-      font-size: 0.82rem;
-      padding: 8px 12px;
-      border-radius: 8px;
-      margin-top: 10px;
-      display: none;
+    .ai-chat-box {
+      background: rgba(8, 7, 5, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      height: 180px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .status.show { display: block; }
-    .status.ok { background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
-    .status.err { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
-    .status.info { background: rgba(212, 175, 55, 0.15); color: #f5d76e; border: 1px solid rgba(212, 175, 55, 0.35); }
+    .msg { padding: 8px 11px; border-radius: 8px; max-width: 90%; line-height: 1.4; white-space: pre-wrap; }
+    .msg.user { align-self: flex-end; background: rgba(212, 175, 55, 0.22); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--text); }
+    .msg.ai { align-self: flex-start; background: rgba(38, 30, 16, 0.9); border: 1px solid var(--border); color: #f5e6be; }
+
+    .status-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      max-width: 360px;
+      font-size: 0.83rem;
+      padding: 11px 15px;
+      border-radius: 10px;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+    .status-toast.show { display: block; }
+    .status-toast.ok { background: #102a18; color: #86efac; border: 1px solid #22c55e; }
+    .status-toast.err { background: #2d1212; color: #fca5a5; border: 1px solid #ef4444; }
+    .status-toast.info { background: #261f0d; color: #f5d76e; border: 1px solid #d4af37; }
 
     .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .hint { font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
+    .hint { font-size: 0.74rem; color: var(--muted); margin-top: 6px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>✨ Self-Evolving Web <span class="badge">Black & Gold</span></h1>
+      <h1>✨ Self-Evolving AI Web <span class="badge">Black & Gold + Gemini</span></h1>
       <div class="row">
         <button class="btn-secondary btn-sm" onclick="loadFiles()">🔄 Refresh Files</button>
         <a id="liveLink" href="#" target="_blank" style="display:none; color:var(--accent-hover); font-size:0.85rem; text-decoration:none;">🌐 Buka Live Site ↗</a>
       </div>
     </header>
 
-    <!-- Koneksi GitHub -->
+    <!-- 1. Koneksi GitHub & Gemini -->
     <div class="card">
-      <h2>1. Koneksi GitHub Repository</h2>
-      <div class="grid-2">
+      <h2>1. Koneksi GitHub & Gemini AI</h2>
+      <div class="grid-3">
         <div>
           <label>Username GitHub</label>
-          <input type="text" id="ghUser" placeholder="contoh: Grian3D" />
+          <input type="text" id="ghUser" placeholder="Grian3D" />
         </div>
         <div>
           <label>Nama Repository</label>
-          <input type="text" id="ghRepo" placeholder="contoh: grian3d.github.io" />
+          <input type="text" id="ghRepo" placeholder="grian3d.github.io" />
         </div>
         <div>
           <label>Branch</label>
           <input type="text" id="ghBranch" value="main" />
         </div>
         <div>
-          <label>Personal Access Token (PAT)</label>
-          <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" />
+          <label>GitHub Token (PAT)</label>
+          <input type="password" id="ghToken" placeholder="github_pat_xxxx" />
+        </div>
+        <div>
+          <label>Gemini API Key</label>
+          <input type="password" id="geminiKey" placeholder="AIzaSyxxxx" />
+        </div>
+        <div>
+          <label>Model Gemini</label>
+          <select id="geminiModel">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Cepat & Direkomendasikan)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (Lebih Pintar)</option>
+          </select>
         </div>
       </div>
       <div class="row" style="margin-top: 12px;">
         <button onclick="saveConfig()">💾 Simpan & Hubungkan</button>
-        <button class="btn-secondary" onclick="clearConfig()">Hapus Token Lokal</button>
+        <button class="btn-secondary" onclick="clearConfig()">Hapus Semua Token Lokal</button>
       </div>
       <p class="hint">
-        Token hanya disimpan di browser lokal (<code>localStorage</code>). Pastikan Token punya izin <strong>Contents: Read & Write</strong> pada repo ini.
+        Semua token hanya disimpan di browser lokal (<code>localStorage</code>), tidak pernah di-upload ke GitHub.
       </p>
-      <div id="globalStatus" class="status"></div>
     </div>
 
     <div class="main-grid">
-      <!-- Kolom Kiri: Upload & File Explorer -->
+      <!-- Kolom Kiri -->
       <div>
         <div class="card">
           <h2>2. Upload File / Update index.html</h2>
@@ -221,9 +247,9 @@
           <input type="file" id="fileInput" style="display:none" multiple />
           
           <label>Folder Tujuan (opsional)</label>
-          <input type="text" id="targetFolder" placeholder="kosongkan untuk root, atau misal: assets" style="margin-bottom: 10px;" />
+          <input type="text" id="targetFolder" placeholder="kosongkan untuk root" style="margin-bottom: 10px;" />
 
-          <button class="btn-success" style="width:100%" onclick="uploadSelectedFiles()" id="uploadBtn" disabled>
+          <button style="width:100%" onclick="uploadSelectedFiles()" id="uploadBtn" disabled>
             🚀 Upload & Commit ke GitHub
           </button>
           <div id="selectedInfo" class="hint"></div>
@@ -232,39 +258,68 @@
         <div class="card">
           <h2>3. File di Repository</h2>
           <ul class="file-list" id="fileList">
-            <li style="color:var(--muted); font-size:0.85rem;">Hubungkan repository untuk melihat file.</li>
+            <li style="color:var(--muted); font-size:0.84rem;">Hubungkan repository untuk melihat file.</li>
           </ul>
         </div>
       </div>
 
-      <!-- Kolom Kanan: Live Code Editor -->
-      <div class="card">
-        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-          <h2 style="margin:0;">4. Live Editor (Kembangkan Langsung)</h2>
-          <div class="row">
-            <input type="text" id="editorPath" placeholder="index.html" style="width:170px; padding:6px 9px;" />
-            <button class="btn-secondary btn-sm" onclick="createNewFileMode()">+ File Baru</button>
+      <!-- Kolom Kanan: Gemini AI + Live Code Editor -->
+      <div>
+        <div class="card">
+          <h2>🤖 4. Gemini AI Web Modifier</h2>
+          <div class="ai-chat-box" id="aiChatBox">
+            <div class="msg ai">Halo! Pilih file (misal <b>index.html</b>) di panel kiri, atau klik "Edit", lalu perintahkan aku mengubah desain, warna, atau fitur website ini.</div>
           </div>
+          <div class="row">
+            <input type="text" id="aiPrompt" placeholder="Contoh: Ubah warna gradasi jadi hitam dan merah elegan" style="flex:1;" onkeydown="if(event.key==='Enter') askGemini()" />
+            <button onclick="askGemini()" id="aiSendBtn">✨ Perintahkan AI</button>
+          </div>
+          <label class="row" style="margin-top:8px; cursor:pointer; font-size:0.78rem;">
+            <input type="checkbox" id="autoPush" />
+            Otomatis Commit & Push ke GitHub setelah AI selesai mengedit
+          </label>
         </div>
-        <textarea id="codeEditor" class="code-editor" placeholder="Pilih file dari daftar untuk mengedit, atau ketik nama file baru lalu tulis kodenya di sini..."></textarea>
-        <div class="row" style="margin-top:10px; justify-content:space-between;">
-          <input type="text" id="commitMsg" placeholder="Pesan commit (opsional)" style="flex:1; max-width:340px;" />
-          <button onclick="saveEditorFile()">✅ Commit & Push Perubahan</button>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+            <h2 style="margin:0;">5. Live Editor</h2>
+            <div class="row">
+              <input type="text" id="editorPath" placeholder="index.html" style="width:160px; padding:6px 9px;" />
+              <button class="btn-secondary btn-sm" onclick="createNewFileMode()">+ File Baru</button>
+            </div>
+          </div>
+          <textarea id="codeEditor" class="code-editor" placeholder="Pilih file dari daftar untuk diedit, atau perintahkan Gemini AI di atas..."></textarea>
+          <div class="row" style="margin-top:10px; justify-content:space-between;">
+            <input type="text" id="commitMsg" placeholder="Pesan commit (opsional)" style="flex:1; max-width:340px;" />
+            <button onclick="saveEditorFile()">✅ Commit & Push Perubahan</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
+  <div id="statusToast" class="status-toast"></div>
+
   <script>
     let selectedFiles = [];
     let currentEditingSha = null;
-
     const $ = id => document.getElementById(id);
 
     function showStatus(msg, type = 'info') {
-      const el = $('globalStatus');
+      const el = $('statusToast');
       el.textContent = msg;
-      el.className = `status show ${type}`;
+      el.className = `status-toast show ${type}`;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 5000);
+    }
+
+    function addChatMsg(text, role = 'ai') {
+      const box = $('aiChatBox');
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
     }
 
     function getConfig() {
@@ -272,7 +327,9 @@
         user: $('ghUser').value.trim(),
         repo: $('ghRepo').value.trim(),
         branch: $('ghBranch').value.trim() || 'main',
-        token: $('ghToken').value.trim()
+        token: $('ghToken').value.trim(),
+        geminiKey: $('geminiKey').value.trim(),
+        geminiModel: $('geminiModel').value
       };
     }
 
@@ -282,6 +339,8 @@
       if (saved.repo) $('ghRepo').value = saved.repo;
       if (saved.branch) $('ghBranch').value = saved.branch;
       if (saved.token) $('ghToken').value = saved.token;
+      if (saved.geminiKey) $('geminiKey').value = saved.geminiKey;
+      if (saved.geminiModel) $('geminiModel').value = saved.geminiModel;
       if (saved.user && saved.repo) {
         updateLiveLink(saved.user, saved.repo);
         if (saved.token) loadFiles();
@@ -299,19 +358,20 @@
     function saveConfig() {
       const cfg = getConfig();
       if (!cfg.user || !cfg.repo || !cfg.token) {
-        showStatus('Isi Username, Repository, dan Token terlebih dahulu.', 'err');
+        showStatus('Isi Username, Repository, dan GitHub Token terlebih dahulu.', 'err');
         return;
       }
       localStorage.setItem('self_evolving_gh', JSON.stringify(cfg));
       updateLiveLink(cfg.user, cfg.repo);
-      showStatus('Konfigurasi tersimpan di browser lokal. Memuat file...', 'ok');
+      showStatus('Konfigurasi GitHub & Gemini tersimpan di browser lokal!', 'ok');
       loadFiles();
     }
 
     function clearConfig() {
       localStorage.removeItem('self_evolving_gh');
       $('ghToken').value = '';
-      showStatus('Token lokal berhasil dihapus.', 'info');
+      $('geminiKey').value = '';
+      showStatus('Semua token lokal berhasil dihapus.', 'info');
     }
 
     async function ghFetch(path, options = {}) {
@@ -350,7 +410,6 @@
         }
 
         items.sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name) : a.type === 'dir' ? -1 : 1));
-
         items.forEach(item => {
           const li = document.createElement('li');
           li.className = 'file-item';
@@ -376,31 +435,21 @@
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => {
-          const base64 = reader.result.split(',')[1];
-          resolve(base64);
-        };
+        reader.onload = () => resolve(reader.result.split(',')[1]);
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    function utf8ToBase64(str) {
-      return btoa(unescape(encodeURIComponent(str)));
-    }
-
-    function base64ToUtf8(b64) {
-      return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
-    }
+    function utf8ToBase64(str) { return btoa(unescape(encodeURIComponent(str))); }
+    function base64ToUtf8(b64) { return decodeURIComponent(escape(atob(b64.replace(/\n/g, '')))); }
 
     async function getFileSha(path) {
       try {
         const cfg = getConfig();
         const data = await ghFetch(`contents/${path}?ref=${cfg.branch}`);
         return data.sha;
-      } catch {
-        return null;
-      }
+      } catch { return null; }
     }
 
     async function uploadSelectedFiles() {
@@ -415,20 +464,15 @@
           showStatus(`Mengupload ${path}...`, 'info');
           const content = await fileToBase64(file);
           const sha = await getFileSha(path);
-
           const body = {
-            message: sha ? `Update ${path} via Self-Evolving Web` : `Upload ${path} via Self-Evolving Web`,
+            message: sha ? `Update ${path}` : `Upload ${path}`,
             content,
             branch: cfg.branch
           };
           if (sha) body.sha = sha;
-
-          await ghFetch(`contents/${path}`, {
-            method: 'PUT',
-            body: JSON.stringify(body)
-          });
+          await ghFetch(`contents/${path}`, { method: 'PUT', body: JSON.stringify(body) });
         }
-        showStatus('Semua file berhasil di-upload ke GitHub! Tunggu ~30-60 detik agar GitHub Pages ter-update.', 'ok');
+        showStatus('Berhasil di-upload ke GitHub! Tunggu ~30-60 detik lalu Ctrl+Shift+R.', 'ok');
         selectedFiles = [];
         $('selectedInfo').textContent = '';
         $('fileInput').value = '';
@@ -448,7 +492,7 @@
         $('editorPath').value = data.path;
         $('codeEditor').value = base64ToUtf8(data.content);
         currentEditingSha = data.sha;
-        showStatus(`Mengedit: ${data.path}`, 'ok');
+        showStatus(`File ${data.path} siap diedit manual atau via Gemini AI.`, 'ok');
       } catch (e) {
         showStatus(`Gagal membuka file: ${e.message}`, 'err');
       }
@@ -461,31 +505,27 @@
       $('editorPath').focus();
     }
 
-    async function saveEditorFile() {
+    async function saveEditorFile(customMsg = '') {
       const path = $('editorPath').value.trim().replace(/^\/+/, '');
       const content = $('codeEditor').value;
       if (!path) {
-        showStatus('Masukkan nama file terlebih dahulu (contoh: tentang.html).', 'err');
+        showStatus('Masukkan nama file terlebih dahulu (contoh: index.html).', 'err');
         return;
       }
       const cfg = getConfig();
       try {
-        showStatus(`Menyimpan ${path}...`, 'info');
+        showStatus(`Menyimpan ${path} ke GitHub...`, 'info');
         const sha = currentEditingSha || await getFileSha(path);
         const body = {
-          message: $('commitMsg').value.trim() || (sha ? `Update ${path}` : `Create ${path}`),
+          message: customMsg || $('commitMsg').value.trim() || (sha ? `Update ${path}` : `Create ${path}`),
           content: utf8ToBase64(content),
           branch: cfg.branch
         };
         if (sha) body.sha = sha;
-
-        const res = await ghFetch(`contents/${path}`, {
-          method: 'PUT',
-          body: JSON.stringify(body)
-        });
+        const res = await ghFetch(`contents/${path}`, { method: 'PUT', body: JSON.stringify(body) });
         currentEditingSha = res.content.sha;
         $('commitMsg').value = '';
-        showStatus(`${path} berhasil disimpan & di-push ke GitHub!`, 'ok');
+        showStatus(`${path} berhasil di-push ke GitHub! Tunggu ~30-60 detik.`, 'ok');
         loadFiles();
       } catch (e) {
         showStatus(`Gagal menyimpan: ${e.message}`, 'err');
@@ -493,16 +533,12 @@
     }
 
     async function deleteFile(path, sha) {
-      if (!confirm(`Yakin ingin menghapus ${path} dari GitHub?`)) return;
+      if (!confirm(`Yakin ingin menghapus ${path}?`)) return;
       const cfg = getConfig();
       try {
         await ghFetch(`contents/${path}`, {
           method: 'DELETE',
-          body: JSON.stringify({
-            message: `Delete ${path} via Self-Evolving Web`,
-            sha,
-            branch: cfg.branch
-          })
+          body: JSON.stringify({ message: `Delete ${path}`, sha, branch: cfg.branch })
         });
         showStatus(`${path} berhasil dihapus.`, 'ok');
         loadFiles();
@@ -511,15 +547,82 @@
       }
     }
 
+    async function askGemini() {
+      const cfg = getConfig();
+      const prompt = $('aiPrompt').value.trim();
+      if (!prompt) return;
+      if (!cfg.geminiKey) {
+        showStatus('Isi Gemini API Key di bagian 1 dulu!', 'err');
+        return;
+      }
+
+      if (!$('codeEditor').value.trim() && cfg.user && cfg.repo && cfg.token) {
+        await openInEditor($('editorPath').value.trim() || 'index.html');
+      }
+
+      const currentCode = $('codeEditor').value;
+      const fileName = $('editorPath').value.trim() || 'index.html';
+
+      addChatMsg(prompt, 'user');
+      $('aiPrompt').value = '';
+      $('aiSendBtn').disabled = true;
+      showStatus('Gemini AI sedang memodifikasi kode...', 'info');
+
+      try {
+        const systemInstruction = `Kamu adalah AI Web Developer untuk website Self-Evolving di GitHub Pages.
+Tugasmu: modifikasi file "${fileName}" sesuai perintah user.
+Aturan PENTING:
+1. Pertahankan semua fitur koneksi GitHub, upload file, file list, Gemini AI, dan live editor kecuali user secara eksplisit meminta menghapusnya.
+2. Kembalikan HANYA kode file lengkap tanpa penjelasan tambahan di luar blok kode markdown.`;
+
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${cfg.geminiModel}:generateContent?key=${cfg.geminiKey}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: [{
+              role: 'user',
+              parts: [{ text: `Perintah user: ${prompt}\n\nKode ${fileName} saat ini:\n${currentCode}` }]
+            }]
+          })
+        });
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.error?.message || `HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+        let output = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        if (!output) throw new Error('Gemini tidak mengembalikan kode.');
+
+        const match = output.match(/```(?:html|css|js|javascript|json|md)?\s*([\s\S]*?)```/i);
+        const cleanCode = match ? match[1].trim() : output.trim();
+
+        $('codeEditor').value = cleanCode;
+        $('editorPath').value = fileName;
+        addChatMsg(`Selesai! Kode ${fileName} sudah diperbarui di Live Editor.${$('autoPush').checked ? ' Sedang push ke GitHub...' : ' Klik "Commit & Push Perubahan" untuk menerapkan.'}`, 'ai');
+        showStatus('Kode dari Gemini AI masuk ke Live Editor!', 'ok');
+
+        if ($('autoPush').checked) {
+          await saveEditorFile(`AI Update: ${prompt.slice(0, 50)}`);
+        }
+      } catch (e) {
+        addChatMsg(`Error: ${e.message}`, 'ai');
+        showStatus(`Gemini error: ${e.message}`, 'err');
+      } finally {
+        $('aiSendBtn').disabled = false;
+      }
+    }
+
     const dz = $('dropzone');
     const fi = $('fileInput');
-
     function handleFiles(files) {
       selectedFiles = Array.from(files);
       $('selectedInfo').textContent = `${selectedFiles.length} file dipilih: ${selectedFiles.map(f => f.name).join(', ')}`;
       $('uploadBtn').disabled = selectedFiles.length === 0;
     }
-
     fi.addEventListener('change', e => handleFiles(e.target.files));
     dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
     dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
