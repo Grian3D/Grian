@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Grian3D — 3D Portfolio</title>
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #111827 35%, #1f2937 70%, #0d1117 100%);
@@ -16,7 +20,7 @@
       --accent-grad: linear-gradient(135deg, #0891b2 0%, #22d3ee 50%, #06b6d4 100%);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
     body {
       background: var(--bg-gradient);
       background-attachment: fixed;
@@ -95,7 +99,7 @@
       font-size: 1rem;
     }
 
-    /* Filter Menu */
+    /* Filter Menu (Hanya 3 Tombol dengan Icon) */
     .filter-bar {
       max-width: 1180px;
       margin: 0 auto 32px;
@@ -103,28 +107,44 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 14px;
     }
     .filter-btn {
       background: var(--panel);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 10px 22px;
+      padding: 12px 24px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .filter-btn i {
+      font-size: 1rem;
+      color: var(--accent);
+      transition: 0.25s;
     }
     .filter-btn:hover {
       border-color: var(--accent-hover);
+      color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+    .filter-btn:hover i {
       color: var(--accent-hover);
     }
     .filter-btn.active {
       background: var(--accent-grad);
       color: #0b0f19;
       border-color: transparent;
-      box-shadow: 0 4px 18px rgba(6, 182, 212, 0.35);
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+    }
+    .filter-btn.active i {
+      color: #0b0f19;
     }
 
     /* Gallery Grid */
@@ -216,6 +236,7 @@
       color: var(--text);
       font-size: 1.2rem;
       cursor: pointer;
+      z-index: 10;
     }
     .modal-img { width: 100%; max-height: 60vh; object-fit: cover; display: block; background: #000; }
     .modal-info { padding: 20px; }
@@ -252,12 +273,17 @@
     <p>Kumpulan karya 3D Animasi, 3D Printing, dan 3D Rendering — dibuat dengan Blender untuk animasi, produk, dan visualisasi.</p>
   </section>
 
-  <!-- Menu Pilihan Kategori -->
+  <!-- Menu Pilihan Kategori (Tepat 3 Tombol dengan Icon) -->
   <div class="filter-bar" id="portfolio">
-    <button class="filter-btn active" data-filter="all">Semua</button>
-    <button class="filter-btn" data-filter="animasi">3D Animasi</button>
-    <button class="filter-btn" data-filter="print">3D Print</button>
-    <button class="filter-btn" data-filter="render">3D Render</button>
+    <button class="filter-btn active" data-filter="animasi">
+      <i class="fa-solid fa-clapperboard"></i> Animasi 3D
+    </button>
+    <button class="filter-btn" data-filter="print">
+      <i class="fa-solid fa-cube"></i> Print 3D
+    </button>
+    <button class="filter-btn" data-filter="render">
+      <i class="fa-solid fa-image"></i> Render 3D
+    </button>
   </div>
 
   <!-- Grid Karya Portfolio -->
@@ -266,7 +292,7 @@
     <!-- Item 3D Animasi -->
     <article class="card" data-category="animasi" data-title="Product Campaign Animation" data-desc="Animasi 3D produk siap tayang untuk kebutuhan kampanye media sosial dan komersial.">
       <div class="thumb">
-        <span class="tag">3D Animasi</span>
+        <span class="tag">Animasi 3D</span>
         <img src="https://placehold.co/800x500/111827/06b6d4?text=3D+Animasi+01" alt="3D Animasi 01" />
       </div>
       <div class="card-body">
@@ -277,7 +303,7 @@
 
     <article class="card" data-category="animasi" data-title="Turntable Character Showcase" data-desc="Animasi putar karakter dan rigging sederhana untuk presentasi aset 3D.">
       <div class="thumb">
-        <span class="tag">3D Animasi</span>
+        <span class="tag">Animasi 3D</span>
         <img src="https://placehold.co/800x500/1f2937/22d3ee?text=3D+Animasi+02" alt="3D Animasi 02" />
       </div>
       <div class="card-body">
@@ -289,7 +315,7 @@
     <!-- Item 3D Print -->
     <article class="card" data-category="print" data-title="Custom Mask 3D Print" data-desc="Model topeng high-detail yang sudah dioptimasi manifold & siap cetak untuk 3D printer resin/FDM.">
       <div class="thumb">
-        <span class="tag">3D Print</span>
+        <span class="tag">Print 3D</span>
         <img src="https://placehold.co/800x500/0d1117/06b6d4?text=3D+Print+01" alt="3D Print 01" />
       </div>
       <div class="card-body">
@@ -300,7 +326,7 @@
 
     <article class="card" data-category="print" data-title="Miniature Props & Diorama" data-desc="Aset miniatur bangunan dan properti dengan ketebalan dinding presisi untuk kebutuhan cetak fisik.">
       <div class="thumb">
-        <span class="tag">3D Print</span>
+        <span class="tag">Print 3D</span>
         <img src="https://placehold.co/800x500/161e2e/22d3ee?text=3D+Print+02" alt="3D Print 02" />
       </div>
       <div class="card-body">
@@ -312,7 +338,7 @@
     <!-- Item 3D Render -->
     <article class="card" data-category="render" data-title="Stylized Building Environment" data-desc="Render lingkungan dan bangunan bergaya stylized menggunakan cel-shading & line art di Blender.">
       <div class="thumb">
-        <span class="tag">3D Render</span>
+        <span class="tag">Render 3D</span>
         <img src="https://placehold.co/800x500/111827/06b6d4?text=3D+Render+01" alt="3D Render 01" />
       </div>
       <div class="card-body">
@@ -323,7 +349,7 @@
 
     <article class="card" data-category="render" data-title="Hard-Surface Product Render" data-desc="Render produk realistis dengan tekstur PBR, refleksi tajam, dan komposisi studio.">
       <div class="thumb">
-        <span class="tag">3D Render</span>
+        <span class="tag">Render 3D</span>
         <img src="https://placehold.co/800x500/1f2937/22d3ee?text=3D+Render+02" alt="3D Render 02" />
       </div>
       <div class="card-body">
@@ -351,9 +377,22 @@
   </footer>
 
   <script>
-    // Filter Kategori
+    // Filter Kategori (Default tombol pertama aktif)
     const filterBtns = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.card');
+
+    // Set initial filter state based on active button
+    const activeFilterBtn = document.querySelector('.filter-btn.active');
+    if (activeFilterBtn) {
+      const initialFilter = activeFilterBtn.dataset.filter;
+      cards.forEach(card => {
+        if (card.dataset.category === initialFilter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -362,7 +401,7 @@
         const filter = btn.dataset.filter;
 
         cards.forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
+          if (card.dataset.category === filter) {
             card.classList.remove('hidden');
           } else {
             card.classList.add('hidden');
