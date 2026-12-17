@@ -3,20 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Self-Evolving AI Web — Black & Gold</title>
+  <title>Grian3D — 3D Portfolio</title>
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #050505 0%, #120f08 35%, #2a1f0a 70%, #090909 100%);
-      --panel: rgba(18, 15, 10, 0.9);
-      --panel-hover: rgba(38, 30, 16, 0.95);
-      --border: rgba(212, 175, 55, 0.35);
+      --bg-gradient: linear-gradient(135deg, #050505 0%, #120f08 35%, #241b09 70%, #070707 100%);
+      --panel: rgba(18, 15, 10, 0.85);
+      --border: rgba(212, 175, 55, 0.3);
       --text: #f5efe0;
       --muted: #b8a67c;
       --accent: #d4af37;
-      --accent-hover: #f0cf65;
+      --accent-hover: #f5d76e;
       --accent-grad: linear-gradient(135deg, #b8860b 0%, #f5d76e 50%, #c59b27 100%);
-      --success: #22c55e;
-      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -25,619 +22,375 @@
       background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
-      padding: 20px;
-      position: relative;
+      line-height: 1.5;
     }
 
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 80% 15%, rgba(212, 175, 55, 0.16), transparent 45%),
-                  radial-gradient(circle at 15% 85%, rgba(184, 134, 11, 0.14), transparent 50%);
+      background: radial-gradient(circle at 80% 10%, rgba(212, 175, 55, 0.14), transparent 45%),
+                  radial-gradient(circle at 10% 90%, rgba(184, 134, 11, 0.12), transparent 50%);
       pointer-events: none;
       z-index: -1;
     }
 
-    .container { max-width: 1180px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
-    h1 {
-      font-size: 1.45rem;
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 7, 5, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    nav { display: flex; gap: 18px; align-items: center; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    nav a:hover { color: var(--accent-hover); }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 64px 24px 36px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      margin-bottom: 14px;
       background: var(--accent-grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .badge {
-      font-size: 0.7rem;
-      background: var(--accent-grad);
-      color: #0b0904;
-      -webkit-text-fill-color: #0b0904;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1rem;
     }
 
+    /* Filter Menu */
+    .filter-bar {
+      max-width: 1180px;
+      margin: 0 auto 32px;
+      padding: 0 24px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .filter-btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .filter-btn:hover {
+      border-color: var(--accent-hover);
+      color: var(--accent-hover);
+    }
+    .filter-btn.active {
+      background: var(--accent-grad);
+      color: #0b0904;
+      border-color: transparent;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Gallery Grid */
+    .gallery {
+      max-width: 1180px;
+      margin: 0 auto 64px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 22px;
+    }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(8px);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     }
-    .card h2 { font-size: 1rem; margin-bottom: 12px; color: var(--accent-hover); letter-spacing: 0.3px; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-    .main-grid { display: grid; grid-template-columns: 330px 1fr; gap: 16px; }
-    @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
-
-    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    input[type="text"], input[type="password"], textarea, select {
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-hover);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 20px rgba(212, 175, 55, 0.15);
+    }
+    .thumb {
+      position: relative;
       width: 100%;
-      background: rgba(8, 7, 5, 0.9);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 11px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      outline: none;
+      aspect-ratio: 16 / 10;
+      background: #0d0b07;
+      overflow: hidden;
     }
-    input:focus, textarea:focus, select:focus { border-color: var(--accent-hover); box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2); }
-
-    button {
-      background: var(--accent-grad);
-      color: #0b0904;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 8px;
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .card:hover .thumb img { transform: scale(1.06); }
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(8, 7, 5, 0.85);
+      border: 1px solid var(--border);
+      color: var(--accent-hover);
+      font-size: 0.72rem;
       font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-      transition: 0.15s;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
-    button:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-    .btn-secondary {
-      background: var(--panel-hover);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover { background: rgba(212, 175, 55, 0.18); }
-    .btn-danger { background: var(--danger); color: white; }
-    .btn-sm { padding: 5px 9px; font-size: 0.75rem; }
+    .card-body { padding: 16px; }
+    .card-body h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+    .card-body p { font-size: 0.85rem; color: var(--muted); }
 
-    .dropzone {
-      border: 2px dashed rgba(212, 175, 55, 0.5);
-      border-radius: 10px;
-      padding: 18px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.84rem;
-      cursor: pointer;
-      transition: 0.2s;
-      margin-bottom: 10px;
-      background: rgba(212, 175, 55, 0.04);
-    }
-    .dropzone.dragover { border-color: var(--accent-hover); background: rgba(212, 175, 55, 0.14); color: var(--text); }
-
-    .file-list { list-style: none; max-height: 280px; overflow-y: auto; }
-    .file-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 10px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
-      font-size: 0.84rem;
-      gap: 8px;
-    }
-    .file-item:last-child { border-bottom: none; }
-    .file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
-    .file-actions { display: flex; gap: 5px; }
-
-    textarea.code-editor {
-      min-height: 260px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      line-height: 1.5;
-      resize: vertical;
-    }
-
-    .ai-chat-box {
-      background: rgba(8, 7, 5, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      height: 180px;
-      overflow-y: auto;
-      margin-bottom: 10px;
-      font-size: 0.84rem;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .msg { padding: 8px 11px; border-radius: 8px; max-width: 90%; line-height: 1.4; white-space: pre-wrap; }
-    .msg.user { align-self: flex-end; background: rgba(212, 175, 55, 0.22); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--text); }
-    .msg.ai { align-self: flex-start; background: rgba(38, 30, 16, 0.9); border: 1px solid var(--border); color: #f5e6be; }
-
-    .status-toast {
+    /* Modal Preview */
+    .modal {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      max-width: 360px;
-      font-size: 0.83rem;
-      padding: 11px 15px;
-      border-radius: 10px;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
       display: none;
-      z-index: 999;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
     }
-    .status-toast.show { display: block; }
-    .status-toast.ok { background: #102a18; color: #86efac; border: 1px solid #22c55e; }
-    .status-toast.err { background: #2d1212; color: #fca5a5; border: 1px solid #ef4444; }
-    .status-toast.info { background: #261f0d; color: #f5d76e; border: 1px solid #d4af37; }
+    .modal.open { display: flex; }
+    .modal-content {
+      background: #120f0a;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 780px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-img { width: 100%; max-height: 60vh; object-fit: cover; display: block; background: #000; }
+    .modal-info { padding: 20px; }
+    .modal-info h3 { color: var(--accent-hover); margin-bottom: 8px; font-size: 1.25rem; }
+    .modal-info p { color: var(--muted); font-size: 0.92rem; }
 
-    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .hint { font-size: 0.74rem; color: var(--muted); margin-top: 6px; }
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent-hover); text-decoration: none; }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>✨ Self-Evolving AI Web <span class="badge">Black & Gold + Gemini 3.5</span></h1>
-      <div class="row">
-        <button class="btn-secondary btn-sm" onclick="loadFiles()">🔄 Refresh Files</button>
-        <a id="liveLink" href="#" target="_blank" style="display:none; color:var(--accent-hover); font-size:0.85rem; text-decoration:none;">🌐 Buka Live Site ↗</a>
-      </div>
-    </header>
 
-    <!-- 1. Koneksi GitHub & Gemini -->
-    <div class="card">
-      <h2>1. Koneksi GitHub & Gemini AI</h2>
-      <div class="grid-3">
-        <div>
-          <label>Username GitHub</label>
-          <input type="text" id="ghUser" placeholder="Grian3D" />
-        </div>
-        <div>
-          <label>Nama Repository</label>
-          <input type="text" id="ghRepo" placeholder="grian3d.github.io" />
-        </div>
-        <div>
-          <label>Branch</label>
-          <input type="text" id="ghBranch" value="main" />
-        </div>
-        <div>
-          <label>GitHub Token (PAT)</label>
-          <input type="password" id="ghToken" placeholder="github_pat_xxxx" />
-        </div>
-        <div>
-          <label>Gemini API Key</label>
-          <input type="password" id="geminiKey" placeholder="AIzaSyxxxx" />
-        </div>
-        <div>
-          <label>Model Gemini</label>
-          <select id="geminiModel">
-            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Cepat & Direkomendasikan)</option>
-            <option value="gemini-3.5-flash">gemini-3.5-flash (Lebih Pintar)</option>
-          </select>
-        </div>
-      </div>
-      <div class="row" style="margin-top: 12px;">
-        <button onclick="saveConfig()">💾 Simpan & Hubungkan</button>
-        <button class="btn-secondary" onclick="clearConfig()">Hapus Semua Token Lokal</button>
-      </div>
-      <p class="hint">
-        Semua token hanya disimpan di browser lokal (<code>localStorage</code>), tidak pernah di-upload ke GitHub.
-      </p>
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="logo">GRIAN3D</a>
+      <nav>
+        <a href="#portfolio">Karya</a>
+        <a href="#contact">Kontak</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="main-grid">
-      <!-- Kolom Kiri -->
-      <div>
-        <div class="card">
-          <h2>2. Upload File / Update index.html</h2>
-          <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
-            Klik atau drag & drop file di sini<br>
-            <small>(Upload <b>index.html</b> akan langsung memperbarui web ini)</small>
-          </div>
-          <input type="file" id="fileInput" style="display:none" multiple />
-          
-          <label>Folder Tujuan (opsional)</label>
-          <input type="text" id="targetFolder" placeholder="kosongkan untuk root" style="margin-bottom: 10px;" />
+  <section class="hero">
+    <h1>3D Artist Portfolio</h1>
+    <p>Kumpulan karya 3D Animasi, 3D Printing, dan 3D Rendering — dibuat dengan Blender untuk animasi, produk, dan visualisasi.</p>
+  </section>
 
-          <button style="width:100%" onclick="uploadSelectedFiles()" id="uploadBtn" disabled>
-            🚀 Upload & Commit ke GitHub
-          </button>
-          <div id="selectedInfo" class="hint"></div>
-        </div>
+  <!-- Menu Pilihan Kategori -->
+  <div class="filter-bar" id="portfolio">
+    <button class="filter-btn active" data-filter="all">Semua</button>
+    <button class="filter-btn" data-filter="animasi">3D Animasi</button>
+    <button class="filter-btn" data-filter="print">3D Print</button>
+    <button class="filter-btn" data-filter="render">3D Render</button>
+  </div>
 
-        <div class="card">
-          <h2>3. File di Repository</h2>
-          <ul class="file-list" id="fileList">
-            <li style="color:var(--muted); font-size:0.84rem;">Hubungkan repository untuk melihat file.</li>
-          </ul>
-        </div>
+  <!-- Grid Karya Portfolio -->
+  <section class="gallery" id="gallery">
+
+    <!-- Item 3D Animasi -->
+    <article class="card" data-category="animasi" data-title="Product Campaign Animation" data-desc="Animasi 3D produk siap tayang untuk kebutuhan kampanye media sosial dan komersial.">
+      <div class="thumb">
+        <span class="tag">3D Animasi</span>
+        <img src="https://placehold.co/800x500/120f08/d4af37?text=3D+Animasi+01" alt="3D Animasi 01" />
       </div>
+      <div class="card-body">
+        <h3>Product Campaign Animation</h3>
+        <p>Animasi produk & motion showcase di Blender.</p>
+      </div>
+    </article>
 
-      <!-- Kolom Kanan: Gemini AI + Live Code Editor -->
-      <div>
-        <div class="card">
-          <h2>🤖 4. Gemini AI Web Modifier</h2>
-          <div class="ai-chat-box" id="aiChatBox">
-            <div class="msg ai">Halo! Pilih file (misal <b>index.html</b>) di panel kiri, atau klik "Edit", lalu perintahkan aku mengubah desain, warna, atau fitur website ini.</div>
-          </div>
-          <div class="row">
-            <input type="text" id="aiPrompt" placeholder="Contoh: Ubah warna gradasi jadi hitam dan merah elegan" style="flex:1;" onkeydown="if(event.key==='Enter') askGemini()" />
-            <button onclick="askGemini()" id="aiSendBtn">✨ Perintahkan AI</button>
-          </div>
-          <label class="row" style="margin-top:8px; cursor:pointer; font-size:0.78rem;">
-            <input type="checkbox" id="autoPush" />
-            Otomatis Commit & Push ke GitHub setelah AI selesai mengedit
-          </label>
-        </div>
+    <article class="card" data-category="animasi" data-title="Turntable Character Showcase" data-desc="Animasi putar karakter dan rigging sederhana untuk presentasi aset 3D.">
+      <div class="thumb">
+        <span class="tag">3D Animasi</span>
+        <img src="https://placehold.co/800x500/1a1408/f5d76e?text=3D+Animasi+02" alt="3D Animasi 02" />
+      </div>
+      <div class="card-body">
+        <h3>Turntable Character Showcase</h3>
+        <p>Presentasi animasi karakter & pencahayaan studio.</p>
+      </div>
+    </article>
 
-        <div class="card">
-          <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-            <h2 style="margin:0;">5. Live Editor</h2>
-            <div class="row">
-              <input type="text" id="editorPath" placeholder="index.html" style="width:160px; padding:6px 9px;" />
-              <button class="btn-secondary btn-sm" onclick="createNewFileMode()">+ File Baru</button>
-            </div>
-          </div>
-          <textarea id="codeEditor" class="code-editor" placeholder="Pilih file dari daftar untuk diedit, atau perintahkan Gemini AI di atas..."></textarea>
-          <div class="row" style="margin-top:10px; justify-content:space-between;">
-            <input type="text" id="commitMsg" placeholder="Pesan commit (opsional)" style="flex:1; max-width:340px;" />
-            <button onclick="saveEditorFile()">✅ Commit & Push Perubahan</button>
-          </div>
-        </div>
+    <!-- Item 3D Print -->
+    <article class="card" data-category="print" data-title="Custom Mask 3D Print" data-desc="Model topeng high-detail yang sudah dioptimasi manifold & siap cetak untuk 3D printer resin/FDM.">
+      <div class="thumb">
+        <span class="tag">3D Print</span>
+        <img src="https://placehold.co/800x500/0f0d08/d4af37?text=3D+Print+01" alt="3D Print 01" />
+      </div>
+      <div class="card-body">
+        <h3>Custom Mask 3D Print</h3>
+        <p>Sculpting & optimasi STL siap cetak.</p>
+      </div>
+    </article>
+
+    <article class="card" data-category="print" data-title="Miniature Props & Diorama" data-desc="Aset miniatur bangunan dan properti dengan ketebalan dinding presisi untuk kebutuhan cetak fisik.">
+      <div class="thumb">
+        <span class="tag">3D Print</span>
+        <img src="https://placehold.co/800x500/18130a/f5d76e?text=3D+Print+02" alt="3D Print 02" />
+      </div>
+      <div class="card-body">
+        <h3>Miniature Props & Diorama</h3>
+        <p>Model hard-surface presisi skala miniatur.</p>
+      </div>
+    </article>
+
+    <!-- Item 3D Render -->
+    <article class="card" data-category="render" data-title="Stylized Building Environment" data-desc="Render lingkungan dan bangunan bergaya stylized menggunakan cel-shading & line art di Blender.">
+      <div class="thumb">
+        <span class="tag">3D Render</span>
+        <img src="https://placehold.co/800x500/120f08/d4af37?text=3D+Render+01" alt="3D Render 01" />
+      </div>
+      <div class="card-body">
+        <h3>Stylized Building Environment</h3>
+        <p>Arsitektur stylized & pencahayaan dramatis.</p>
+      </div>
+    </article>
+
+    <article class="card" data-category="render" data-title="Hard-Surface Product Render" data-desc="Render produk realistis dengan tekstur PBR, refleksi tajam, dan komposisi studio.">
+      <div class="thumb">
+        <span class="tag">3D Render</span>
+        <img src="https://placehold.co/800x500/1c160b/f5d76e?text=3D+Render+02" alt="3D Render 02" />
+      </div>
+      <div class="card-body">
+        <h3>Hard-Surface Product Render</h3>
+        <p>Visualisasi produk & studio lighting.</p>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Modal Lightbox -->
+  <div class="modal" id="previewModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <img src="" alt="" class="modal-img" id="modalImg" />
+      <div class="modal-info">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
       </div>
     </div>
   </div>
 
-  <div id="statusToast" class="status-toast"></div>
+  <footer id="contact">
+    <p>&copy; 2026 Grian3D &bull; 3D Artist & Modeler &bull; <a href="https://instagram.com/Grianr1" target="_blank">@Grianr1</a></p>
+  </footer>
 
   <script>
-    let selectedFiles = [];
-    let currentEditingSha = null;
-    const $ = id => document.getElementById(id);
+    // Filter Kategori
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
 
-    function showStatus(msg, type = 'info') {
-      const el = $('statusToast');
-      el.textContent = msg;
-      el.className = `status-toast show ${type}`;
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove('show'), 5000);
-    }
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
 
-    function addChatMsg(text, role = 'ai') {
-      const box = $('aiChatBox');
-      const div = document.createElement('div');
-      div.className = `msg ${role}`;
-      div.textContent = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function getConfig() {
-      return {
-        user: $('ghUser').value.trim(),
-        repo: $('ghRepo').value.trim(),
-        branch: $('ghBranch').value.trim() || 'main',
-        token: $('ghToken').value.trim(),
-        geminiKey: $('geminiKey').value.trim(),
-        geminiModel: $('geminiModel').value
-      };
-    }
-
-    function loadSavedConfig() {
-      const saved = JSON.parse(localStorage.getItem('self_evolving_gh') || '{}');
-      if (saved.user) $('ghUser').value = saved.user;
-      if (saved.repo) $('ghRepo').value = saved.repo;
-      if (saved.branch) $('ghBranch').value = saved.branch;
-      if (saved.token) $('ghToken').value = saved.token;
-      if (saved.geminiKey) $('geminiKey').value = saved.geminiKey;
-      // Paksa update ke model baru jika localStorage masih menyimpan gemini-2.5
-      if (saved.geminiModel && !saved.geminiModel.startsWith('gemini-2.5')) {
-        $('geminiModel').value = saved.geminiModel;
-      } else {
-        $('geminiModel').value = 'gemini-3.5-flash-lite';
-      }
-      if (saved.user && saved.repo) {
-        updateLiveLink(saved.user, saved.repo);
-        if (saved.token) loadFiles();
-      }
-    }
-
-    function updateLiveLink(user, repo) {
-      const link = $('liveLink');
-      link.href = repo.toLowerCase() === `${user.toLowerCase()}.github.io`
-        ? `https://${user}.github.io/`
-        : `https://${user}.github.io/${repo}/`;
-      link.style.display = 'inline';
-    }
-
-    function saveConfig() {
-      const cfg = getConfig();
-      if (!cfg.user || !cfg.repo || !cfg.token) {
-        showStatus('Isi Username, Repository, dan GitHub Token terlebih dahulu.', 'err');
-        return;
-      }
-      localStorage.setItem('self_evolving_gh', JSON.stringify(cfg));
-      updateLiveLink(cfg.user, cfg.repo);
-      showStatus('Konfigurasi GitHub & Gemini tersimpan di browser lokal!', 'ok');
-      loadFiles();
-    }
-
-    function clearConfig() {
-      localStorage.removeItem('self_evolving_gh');
-      $('ghToken').value = '';
-      $('geminiKey').value = '';
-      showStatus('Semua token lokal berhasil dihapus.', 'info');
-    }
-
-    async function ghFetch(path, options = {}) {
-      const cfg = getConfig();
-      const url = `https://api.github.com/repos/${cfg.user}/${cfg.repo}/${path}`;
-      const res = await fetch(url, {
-        ...options,
-        headers: {
-          'Authorization': `token ${cfg.token}`,
-          'Accept': 'application/vnd.github.v3+json',
-          'Content-Type': 'application/json',
-          ...(options.headers || {})
-        }
-      });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.message || `HTTP ${res.status}`);
-      }
-      return res.json();
-    }
-
-    async function loadFiles(dir = '') {
-      const cfg = getConfig();
-      if (!cfg.user || !cfg.repo || !cfg.token) return;
-      try {
-        const items = await ghFetch(`contents/${dir}?ref=${cfg.branch}`);
-        const list = $('fileList');
-        list.innerHTML = '';
-
-        if (dir) {
-          const back = document.createElement('li');
-          back.className = 'file-item';
-          const parent = dir.includes('/') ? dir.substring(0, dir.lastIndexOf('/')) : '';
-          back.innerHTML = `<span class="file-name" style="cursor:pointer;color:var(--accent-hover)" onclick="loadFiles('${parent}')">⬅️ .. (kembali)</span>`;
-          list.appendChild(back);
-        }
-
-        items.sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name) : a.type === 'dir' ? -1 : 1));
-        items.forEach(item => {
-          const li = document.createElement('li');
-          li.className = 'file-item';
-          if (item.type === 'dir') {
-            li.innerHTML = `<span class="file-name" style="cursor:pointer;color:var(--accent-hover)" onclick="loadFiles('${item.path}')">📁 ${item.name}</span>`;
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
           } else {
-            const isEditable = /\.(html|htm|css|js|json|md|txt)$/i.test(item.name);
-            li.innerHTML = `
-              <span class="file-name" title="${item.path}">📄 ${item.name}</span>
-              <div class="file-actions">
-                ${isEditable ? `<button class="btn-secondary btn-sm" onclick="openInEditor('${item.path}')">Edit</button>` : ''}
-                <button class="btn-danger btn-sm" onclick="deleteFile('${item.path}', '${item.sha}')">Hapus</button>
-              </div>
-            `;
+            card.classList.add('hidden');
           }
-          list.appendChild(li);
         });
-      } catch (e) {
-        showStatus(`Gagal memuat file: ${e.message}`, 'err');
-      }
-    }
-
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(',')[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
       });
-    }
-
-    function utf8ToBase64(str) { return btoa(unescape(encodeURIComponent(str))); }
-    function base64ToUtf8(b64) { return decodeURIComponent(escape(atob(b64.replace(/\n/g, '')))); }
-
-    async function getFileSha(path) {
-      try {
-        const cfg = getConfig();
-        const data = await ghFetch(`contents/${path}?ref=${cfg.branch}`);
-        return data.sha;
-      } catch { return null; }
-    }
-
-    async function uploadSelectedFiles() {
-      if (!selectedFiles.length) return;
-      const cfg = getConfig();
-      const folder = $('targetFolder').value.trim().replace(/^\/+|\/+$/g, '');
-      $('uploadBtn').disabled = true;
-
-      try {
-        for (const file of selectedFiles) {
-          const path = folder ? `${folder}/${file.name}` : file.name;
-          showStatus(`Mengupload ${path}...`, 'info');
-          const content = await fileToBase64(file);
-          const sha = await getFileSha(path);
-          const body = {
-            message: sha ? `Update ${path}` : `Upload ${path}`,
-            content,
-            branch: cfg.branch
-          };
-          if (sha) body.sha = sha;
-          await ghFetch(`contents/${path}`, { method: 'PUT', body: JSON.stringify(body) });
-        }
-        showStatus('Berhasil di-upload ke GitHub! Tunggu ~30-60 detik lalu Ctrl+Shift+R.', 'ok');
-        selectedFiles = [];
-        $('selectedInfo').textContent = '';
-        $('fileInput').value = '';
-        loadFiles(folder);
-      } catch (e) {
-        showStatus(`Gagal upload: ${e.message}`, 'err');
-      } finally {
-        $('uploadBtn').disabled = false;
-      }
-    }
-
-    async function openInEditor(path) {
-      try {
-        const cfg = getConfig();
-        showStatus(`Membuka ${path}...`, 'info');
-        const data = await ghFetch(`contents/${path}?ref=${cfg.branch}`);
-        $('editorPath').value = data.path;
-        $('codeEditor').value = base64ToUtf8(data.content);
-        currentEditingSha = data.sha;
-        showStatus(`File ${data.path} siap diedit manual atau via Gemini AI.`, 'ok');
-      } catch (e) {
-        showStatus(`Gagal membuka file: ${e.message}`, 'err');
-      }
-    }
-
-    function createNewFileMode() {
-      $('editorPath').value = '';
-      $('codeEditor').value = '';
-      currentEditingSha = null;
-      $('editorPath').focus();
-    }
-
-    async function saveEditorFile(customMsg = '') {
-      const path = $('editorPath').value.trim().replace(/^\/+/, '');
-      const content = $('codeEditor').value;
-      if (!path) {
-        showStatus('Masukkan nama file terlebih dahulu (contoh: index.html).', 'err');
-        return;
-      }
-      const cfg = getConfig();
-      try {
-        showStatus(`Menyimpan ${path} ke GitHub...`, 'info');
-        const sha = currentEditingSha || await getFileSha(path);
-        const body = {
-          message: customMsg || $('commitMsg').value.trim() || (sha ? `Update ${path}` : `Create ${path}`),
-          content: utf8ToBase64(content),
-          branch: cfg.branch
-        };
-        if (sha) body.sha = sha;
-        const res = await ghFetch(`contents/${path}`, { method: 'PUT', body: JSON.stringify(body) });
-        currentEditingSha = res.content.sha;
-        $('commitMsg').value = '';
-        showStatus(`${path} berhasil di-push ke GitHub! Tunggu ~30-60 detik.`, 'ok');
-        loadFiles();
-      } catch (e) {
-        showStatus(`Gagal menyimpan: ${e.message}`, 'err');
-      }
-    }
-
-    async function deleteFile(path, sha) {
-      if (!confirm(`Yakin ingin menghapus ${path}?`)) return;
-      const cfg = getConfig();
-      try {
-        await ghFetch(`contents/${path}`, {
-          method: 'DELETE',
-          body: JSON.stringify({ message: `Delete ${path}`, sha, branch: cfg.branch })
-        });
-        showStatus(`${path} berhasil dihapus.`, 'ok');
-        loadFiles();
-      } catch (e) {
-        showStatus(`Gagal menghapus: ${e.message}`, 'err');
-      }
-    }
-
-    async function askGemini() {
-      const cfg = getConfig();
-      const prompt = $('aiPrompt').value.trim();
-      if (!prompt) return;
-      if (!cfg.geminiKey) {
-        showStatus('Isi Gemini API Key di bagian 1 dulu!', 'err');
-        return;
-      }
-
-      if (!$('codeEditor').value.trim() && cfg.user && cfg.repo && cfg.token) {
-        await openInEditor($('editorPath').value.trim() || 'index.html');
-      }
-
-      const currentCode = $('codeEditor').value;
-      const fileName = $('editorPath').value.trim() || 'index.html';
-
-      addChatMsg(prompt, 'user');
-      $('aiPrompt').value = '';
-      $('aiSendBtn').disabled = true;
-      showStatus('Gemini AI sedang memodifikasi kode...', 'info');
-
-      try {
-        const systemInstruction = `Kamu adalah AI Web Developer untuk website Self-Evolving di GitHub Pages.
-Tugasmu: modifikasi file "${fileName}" sesuai perintah user.
-Aturan PENTING:
-1. Pertahankan semua fitur koneksi GitHub, upload file, file list, Gemini AI, dan live editor kecuali user secara eksplisit meminta menghapusnya.
-2. Kembalikan HANYA kode file lengkap tanpa penjelasan tambahan di luar blok kode markdown.`;
-
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${cfg.geminiModel}:generateContent?key=${cfg.geminiKey}`;
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemInstruction }] },
-            contents: [{
-              role: 'user',
-              parts: [{ text: `Perintah user: ${prompt}\n\nKode ${fileName} saat ini:\n${currentCode}` }]
-            }]
-          })
-        });
-
-        if (!res.ok) {
-          const err = await res.json().catch(() => ({}));
-          throw new Error(err.error?.message || `HTTP ${res.status}`);
-        }
-
-        const data = await res.json();
-        let output = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        if (!output) throw new Error('Gemini tidak mengembalikan kode.');
-
-        const match = output.match(/```(?:html|css|js|javascript|json|md)?\s*([\s\S]*?)```/i);
-        const cleanCode = match ? match[1].trim() : output.trim();
-
-        $('codeEditor').value = cleanCode;
-        $('editorPath').value = fileName;
-        addChatMsg(`Selesai! Kode ${fileName} sudah diperbarui di Live Editor.${$('autoPush').checked ? ' Sedang push ke GitHub...' : ' Klik "Commit & Push Perubahan" untuk menerapkan.'}`, 'ai');
-        showStatus('Kode dari Gemini AI masuk ke Live Editor!', 'ok');
-
-        if ($('autoPush').checked) {
-          await saveEditorFile(`AI Update: ${prompt.slice(0, 50)}`);
-        }
-      } catch (e) {
-        addChatMsg(`Error: ${e.message}`, 'ai');
-        showStatus(`Gemini error: ${e.message}`, 'err');
-      } finally {
-        $('aiSendBtn').disabled = false;
-      }
-    }
-
-    const dz = $('dropzone');
-    const fi = $('fileInput');
-    function handleFiles(files) {
-      selectedFiles = Array.from(files);
-      $('selectedInfo').textContent = `${selectedFiles.length} file dipilih: ${selectedFiles.map(f => f.name).join(', ')}`;
-      $('uploadBtn').disabled = selectedFiles.length === 0;
-    }
-    fi.addEventListener('change', e => handleFiles(e.target.files));
-    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
-    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
-    dz.addEventListener('drop', e => {
-      e.preventDefault();
-      dz.classList.remove('dragover');
-      handleFiles(e.dataTransfer.files);
     });
 
-    loadSavedConfig();
+    // Modal Preview
+    const modal = document.getElementById('previewModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalClose = document.getElementById('modalClose');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        modalImg.src = card.querySelector('img').src;
+        modalTitle.textContent = card.dataset.title;
+        modalDesc.textContent = card.dataset.desc;
+        modal.classList.add('open');
+      });
+    });
+
+    modalClose.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
   </script>
 </body>
 </html>
