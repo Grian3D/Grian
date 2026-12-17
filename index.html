@@ -3,31 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Self-Evolving GitHub Web Manager</title>
+  <title>Self-Evolving Web — Black & Gold Edition</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-hover: #263449;
-      --border: #334155;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
+      --bg-gradient: linear-gradient(135deg, #050505 0%, #120f08 35%, #2a1f0a 70%, #090909 100%);
+      --panel: rgba(18, 15, 10, 0.88);
+      --panel-hover: rgba(38, 30, 16, 0.92);
+      --border: rgba(212, 175, 55, 0.35);
+      --text: #f5efe0;
+      --muted: #b8a67c;
+      --accent: #d4af37;
+      --accent-hover: #f0cf65;
+      --accent-grad: linear-gradient(135deg, #b8860b 0%, #f5d76e 50%, #c59b27 100%);
       --success: #22c55e;
       --danger: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px; }
+    body {
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Efek kilau emas halus di background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 80% 15%, rgba(212, 175, 55, 0.16), transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(184, 134, 11, 0.14), transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
 
     .container { max-width: 1100px; margin: 0 auto; }
     header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
-    h1 { font-size: 1.4rem; display: flex; align-items: center; gap: 8px; }
-    .badge { font-size: 0.7rem; background: var(--accent); color: #0f172a; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+    h1 {
+      font-size: 1.45rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .badge {
+      font-size: 0.7rem;
+      background: var(--accent-grad);
+      color: #0b0904;
+      -webkit-text-fill-color: #0b0904;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
 
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
-    .card h2 { font-size: 1rem; margin-bottom: 12px; color: var(--accent); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+    }
+    .card h2 { font-size: 1rem; margin-bottom: 12px; color: var(--accent-hover); letter-spacing: 0.3px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .main-grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; }
@@ -35,50 +78,91 @@
 
     label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
     input[type="text"], input[type="password"], textarea {
-      width: 100%; background: #0f172a; border: 1px solid var(--border); color: var(--text);
-      padding: 9px 11px; border-radius: 8px; font-size: 0.88rem; outline: none;
+      width: 100%;
+      background: rgba(8, 7, 5, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      outline: none;
     }
-    input:focus, textarea:focus { border-color: var(--accent); }
+    input:focus, textarea:focus { border-color: var(--accent-hover); box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2); }
 
     button {
-      background: var(--accent); color: #0f172a; border: none; padding: 9px 14px;
-      border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: 0.15s;
+      background: var(--accent-grad);
+      color: #0b0904;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s;
     }
-    button:hover { background: var(--accent-hover); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-secondary { background: var(--panel-hover); color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { background: #334155; }
+    button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-secondary {
+      background: var(--panel-hover);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: rgba(212, 175, 55, 0.18); }
     .btn-danger { background: var(--danger); color: white; }
-    .btn-success { background: var(--success); color: #0f172a; }
+    .btn-success { background: var(--accent-grad); color: #0b0904; }
     .btn-sm { padding: 5px 9px; font-size: 0.75rem; }
 
     .dropzone {
-      border: 2px dashed var(--border); border-radius: 10px; padding: 20px; text-align: center;
-      color: var(--muted); font-size: 0.85rem; cursor: pointer; transition: 0.2s; margin-bottom: 10px;
+      border: 2px dashed rgba(212, 175, 55, 0.5);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-bottom: 10px;
+      background: rgba(212, 175, 55, 0.04);
     }
-    .dropzone.dragover { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); color: var(--text); }
+    .dropzone.dragover {
+      border-color: var(--accent-hover);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--text);
+    }
 
     .file-list { list-style: none; max-height: 420px; overflow-y: auto; }
     .file-item {
-      display: flex; justify-content: space-between; align-items: center; padding: 8px 10px;
-      border-bottom: 1px solid var(--border); font-size: 0.85rem; gap: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+      font-size: 0.85rem;
+      gap: 8px;
     }
     .file-item:last-child { border-bottom: none; }
     .file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
     .file-actions { display: flex; gap: 5px; }
 
     textarea.code-editor {
-      min-height: 360px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem; line-height: 1.5; resize: vertical;
+      min-height: 360px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      resize: vertical;
     }
 
     .status {
-      font-size: 0.82rem; padding: 8px 12px; border-radius: 8px; margin-top: 10px; display: none;
+      font-size: 0.82rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: none;
     }
     .status.show { display: block; }
-    .status.ok { background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.3); }
-    .status.err { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
-    .status.info { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .status.ok { background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .status.err { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .status.info { background: rgba(212, 175, 55, 0.15); color: #f5d76e; border: 1px solid rgba(212, 175, 55, 0.35); }
 
     .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .hint { font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
@@ -87,10 +171,10 @@
 <body>
   <div class="container">
     <header>
-      <h1>🧬 Self-Evolving Web <span class="badge">GitHub Pages</span></h1>
+      <h1>✨ Self-Evolving Web <span class="badge">Black & Gold</span></h1>
       <div class="row">
         <button class="btn-secondary btn-sm" onclick="loadFiles()">🔄 Refresh Files</button>
-        <a id="liveLink" href="#" target="_blank" style="display:none; color:var(--accent); font-size:0.85rem; text-decoration:none;">🌐 Buka Live Site ↗</a>
+        <a id="liveLink" href="#" target="_blank" style="display:none; color:var(--accent-hover); font-size:0.85rem; text-decoration:none;">🌐 Buka Live Site ↗</a>
       </div>
     </header>
 
@@ -261,7 +345,7 @@
           const back = document.createElement('li');
           back.className = 'file-item';
           const parent = dir.includes('/') ? dir.substring(0, dir.lastIndexOf('/')) : '';
-          back.innerHTML = `<span class="file-name" style="cursor:pointer;color:var(--accent)" onclick="loadFiles('${parent}')">⬅️ .. (kembali)</span>`;
+          back.innerHTML = `<span class="file-name" style="cursor:pointer;color:var(--accent-hover)" onclick="loadFiles('${parent}')">⬅️ .. (kembali)</span>`;
           list.appendChild(back);
         }
 
@@ -271,7 +355,7 @@
           const li = document.createElement('li');
           li.className = 'file-item';
           if (item.type === 'dir') {
-            li.innerHTML = `<span class="file-name" style="cursor:pointer;color:var(--accent)" onclick="loadFiles('${item.path}')">📁 ${item.name}</span>`;
+            li.innerHTML = `<span class="file-name" style="cursor:pointer;color:var(--accent-hover)" onclick="loadFiles('${item.path}')">📁 ${item.name}</span>`;
           } else {
             const isEditable = /\.(html|htm|css|js|json|md|txt)$/i.test(item.name);
             li.innerHTML = `
