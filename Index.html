@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Self-Evolving GitHub Web Manager</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-hover: #263449;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px; }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+    h1 { font-size: 1.4rem; display: flex; align-items: center; gap: 8px; }
+    .badge { font-size: 0.7rem; background: var(--accent); color: #0f172a; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .card h2 { font-size: 1rem; margin-bottom: 12px; color: var(--accent); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .main-grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; }
+    @media (max-width: 850px) { .main-grid { grid-template-columns: 1fr; } }
+
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    input[type="text"], input[type="password"], textarea {
+      width: 100%; background: #0f172a; border: 1px solid var(--border); color: var(--text);
+      padding: 9px 11px; border-radius: 8px; font-size: 0.88rem; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+
+    button {
+      background: var(--accent); color: #0f172a; border: none; padding: 9px 14px;
+      border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: 0.15s;
+    }
+    button:hover { background: var(--accent-hover); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary { background: var(--panel-hover); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #334155; }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-success { background: var(--success); color: #0f172a; }
+    .btn-sm { padding: 5px 9px; font-size: 0.75rem; }
+
+    .dropzone {
+      border: 2px dashed var(--border); border-radius: 10px; padding: 20px; text-align: center;
+      color: var(--muted); font-size: 0.85rem; cursor: pointer; transition: 0.2s; margin-bottom: 10px;
+    }
+    .dropzone.dragover { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); color: var(--text); }
+
+    .file-list { list-style: none; max-height: 420px; overflow-y: auto; }
+    .file-item {
+      display: flex; justify-content: space-between; align-items: center; padding: 8px 10px;
+      border-bottom: 1px solid var(--border); font-size: 0.85rem; gap: 8px;
+    }
+    .file-item:last-child { border-bottom: none; }
+    .file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .file-actions { display: flex; gap: 5px; }
+
+    textarea.code-editor {
+      min-height: 360px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem; line-height: 1.5; resize: vertical;
+    }
+
+    .status {
+      font-size: 0.82rem; padding: 8px 12px; border-radius: 8px; margin-top: 10px; display: none;
+    }
+    .status.show { display: block; }
+    .status.ok { background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.3); }
+    .status.err { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .status.info { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .hint { font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🧬 Self-Evolving Web <span class="badge">GitHub Pages</span></h1>
+      <div class="row">
+        <button class="btn-secondary btn-sm" onclick="loadFiles()">🔄 Refresh Files</button>
+        <a id="liveLink" href="#" target="_blank" style="display:none; color:var(--accent); font-size:0.85rem; text-decoration:none;">🌐 Buka Live Site ↗</a>
+      </div>
+    </header>
+
+    <!-- Koneksi GitHub -->
+    <div class="card">
+      <h2>1. Koneksi GitHub Repository</h2>
+      <div class="grid-2">
+        <div>
+          <label>Username GitHub</label>
+          <input type="text" id="ghUser" placeholder="contoh: Grian3D" />
+        </div>
+        <div>
+          <label>Nama Repository</label>
+          <input type="text" id="ghRepo" placeholder="contoh: grian3d.github.io" />
+        </div>
+        <div>
+          <label>Branch</label>
+          <input type="text" id="ghBranch" value="main" />
+        </div>
+        <div>
+          <label>Personal Access Token (PAT)</label>
+          <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" />
+        </div>
+      </div>
+      <div class="row" style="margin-top: 12px;">
+        <button onclick="saveConfig()">💾 Simpan & Hubungkan</button>
+        <button class="btn-secondary" onclick="clearConfig()">Hapus Token Lokal</button>
+      </div>
+      <p class="hint">
+        Token hanya disimpan di browser lokal (<code>localStorage</code>). Pastikan Token punya izin <strong>Contents: Read & Write</strong> pada repo ini.
+      </p>
+      <div id="globalStatus" class="status"></div>
+    </div>
+
+    <div class="main-grid">
+      <!-- Kolom Kiri: Upload & File Explorer -->
+      <div>
+        <div class="card">
+          <h2>2. Upload File / Update index.html</h2>
+          <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+            Klik atau drag & drop file di sini<br>
+            <small>(Upload <b>index.html</b> akan langsung memperbarui web ini)</small>
+          </div>
+          <input type="file" id="fileInput" style="display:none" multiple />
+          
+          <label>Folder Tujuan (opsional)</label>
+          <input type="text" id="targetFolder" placeholder="kosongkan untuk root, atau misal: assets" style="margin-bottom: 10px;" />
+
+          <button class="btn-success" style="width:100%" onclick="uploadSelectedFiles()" id="uploadBtn" disabled>
+            🚀 Upload & Commit ke GitHub
+          </button>
+          <div id="selectedInfo" class="hint"></div>
+        </div>
+
+        <div class="card">
+          <h2>3. File di Repository</h2>
+          <ul class="file-list" id="fileList">
+            <li style="color:var(--muted); font-size:0.85rem;">Hubungkan repository untuk melihat file.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Live Code Editor -->
+      <div class="card">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+          <h2 style="margin:0;">4. Live Editor (Kembangkan Langsung)</h2>
+          <div class="row">
+            <input type="text" id="editorPath" placeholder="index.html" style="width:170px; padding:6px 9px;" />
+            <button class="btn-secondary btn-sm" onclick="createNewFileMode()">+ File Baru</button>
+          </div>
+        </div>
+        <textarea id="codeEditor" class="code-editor" placeholder="Pilih file dari daftar untuk mengedit, atau ketik nama file baru lalu tulis kodenya di sini..."></textarea>
+        <div class="row" style="margin-top:10px; justify-content:space-between;">
+          <input type="text" id="commitMsg" placeholder="Pesan commit (opsional)" style="flex:1; max-width:340px;" />
+          <button onclick="saveEditorFile()">✅ Commit & Push Perubahan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedFiles = [];
+    let currentEditingSha = null;
+
+    const $ = id => document.getElementById(id);
+
+    function showStatus(msg, type = 'info') {
+      const el = $('globalStatus');
+      el.textContent = msg;
+      el.className = `status show ${type}`;
+    }
+
+    function getConfig() {
+      return {
+        user: $('ghUser').value.trim(),
+        repo: $('ghRepo').value.trim(),
+        branch: $('ghBranch').value.trim() || 'main',
+        token: $('ghToken').value.trim()
+      };
+    }
+
+    function loadSavedConfig() {
+      const saved = JSON.parse(localStorage.getItem('self_evolving_gh') || '{}');
+      if (saved.user) $('ghUser').value = saved.user;
+      if (saved.repo) $('ghRepo').value = saved.repo;
+      if (saved.branch) $('ghBranch').value = saved.branch;
+      if (saved.token) $('ghToken').value = saved.token;
+      if (saved.user && saved.repo) {
+        updateLiveLink(saved.user, saved.repo);
+        if (saved.token) loadFiles();
+      }
+    }
+
+    function updateLiveLink(user, repo) {
+      const link = $('liveLink');
+      link.href = repo.toLowerCase() === `${user.toLowerCase()}.github.io`
+        ? `https://${user}.github.io/`
+        : `https://${user}.github.io/${repo}/`;
+      link.style.display = 'inline';
+    }
+
+    function saveConfig() {
+      const cfg = getConfig();
+      if (!cfg.user || !cfg.repo || !cfg.token) {
+        showStatus('Isi Username, Repository, dan Token terlebih dahulu.', 'err');
+        return;
+      }
+      localStorage.setItem('self_evolving_gh', JSON.stringify(cfg));
+      updateLiveLink(cfg.user, cfg.repo);
+      showStatus('Konfigurasi tersimpan di browser lokal. Memuat file...', 'ok');
+      loadFiles();
+    }
+
+    function clearConfig() {
+      localStorage.removeItem('self_evolving_gh');
+      $('ghToken').value = '';
+      showStatus('Token lokal berhasil dihapus.', 'info');
+    }
+
+    async function ghFetch(path, options = {}) {
+      const cfg = getConfig();
+      const url = `https://api.github.com/repos/${cfg.user}/${cfg.repo}/${path}`;
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Authorization': `token ${cfg.token}`,
+          'Accept': 'application/vnd.github.v3+json',
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `HTTP ${res.status}`);
+      }
+      return res.json();
+    }
+
+    async function loadFiles(dir = '') {
+      const cfg = getConfig();
+      if (!cfg.user || !cfg.repo || !cfg.token) return;
+      try {
+        const items = await ghFetch(`contents/${dir}?ref=${cfg.branch}`);
+        const list = $('fileList');
+        list.innerHTML = '';
+
+        if (dir) {
+          const back = document.createElement('li');
+          back.className = 'file-item';
+          const parent = dir.includes('/') ? dir.substring(0, dir.lastIndexOf('/')) : '';
+          back.innerHTML = `<span class="file-name" style="cursor:pointer;color:var(--accent)" onclick="loadFiles('${parent}')">⬅️ .. (kembali)</span>`;
+          list.appendChild(back);
+        }
+
+        items.sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name) : a.type === 'dir' ? -1 : 1));
+
+        items.forEach(item => {
+          const li = document.createElement('li');
+          li.className = 'file-item';
+          if (item.type === 'dir') {
+            li.innerHTML = `<span class="file-name" style="cursor:pointer;color:var(--accent)" onclick="loadFiles('${item.path}')">📁 ${item.name}</span>`;
+          } else {
+            const isEditable = /\.(html|htm|css|js|json|md|txt)$/i.test(item.name);
+            li.innerHTML = `
+              <span class="file-name" title="${item.path}">📄 ${item.name}</span>
+              <div class="file-actions">
+                ${isEditable ? `<button class="btn-secondary btn-sm" onclick="openInEditor('${item.path}')">Edit</button>` : ''}
+                <button class="btn-danger btn-sm" onclick="deleteFile('${item.path}', '${item.sha}')">Hapus</button>
+              </div>
+            `;
+          }
+          list.appendChild(li);
+        });
+      } catch (e) {
+        showStatus(`Gagal memuat file: ${e.message}`, 'err');
+      }
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const base64 = reader.result.split(',')[1];
+          resolve(base64);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function base64ToUtf8(b64) {
+      return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+    }
+
+    async function getFileSha(path) {
+      try {
+        const cfg = getConfig();
+        const data = await ghFetch(`contents/${path}?ref=${cfg.branch}`);
+        return data.sha;
+      } catch {
+        return null;
+      }
+    }
+
+    async function uploadSelectedFiles() {
+      if (!selectedFiles.length) return;
+      const cfg = getConfig();
+      const folder = $('targetFolder').value.trim().replace(/^\/+|\/+$/g, '');
+      $('uploadBtn').disabled = true;
+
+      try {
+        for (const file of selectedFiles) {
+          const path = folder ? `${folder}/${file.name}` : file.name;
+          showStatus(`Mengupload ${path}...`, 'info');
+          const content = await fileToBase64(file);
+          const sha = await getFileSha(path);
+
+          const body = {
+            message: sha ? `Update ${path} via Self-Evolving Web` : `Upload ${path} via Self-Evolving Web`,
+            content,
+            branch: cfg.branch
+          };
+          if (sha) body.sha = sha;
+
+          await ghFetch(`contents/${path}`, {
+            method: 'PUT',
+            body: JSON.stringify(body)
+          });
+        }
+        showStatus('Semua file berhasil di-upload ke GitHub! Tunggu ~30-60 detik agar GitHub Pages ter-update.', 'ok');
+        selectedFiles = [];
+        $('selectedInfo').textContent = '';
+        $('fileInput').value = '';
+        loadFiles(folder);
+      } catch (e) {
+        showStatus(`Gagal upload: ${e.message}`, 'err');
+      } finally {
+        $('uploadBtn').disabled = false;
+      }
+    }
+
+    async function openInEditor(path) {
+      try {
+        const cfg = getConfig();
+        showStatus(`Membuka ${path}...`, 'info');
+        const data = await ghFetch(`contents/${path}?ref=${cfg.branch}`);
+        $('editorPath').value = data.path;
+        $('codeEditor').value = base64ToUtf8(data.content);
+        currentEditingSha = data.sha;
+        showStatus(`Mengedit: ${data.path}`, 'ok');
+      } catch (e) {
+        showStatus(`Gagal membuka file: ${e.message}`, 'err');
+      }
+    }
+
+    function createNewFileMode() {
+      $('editorPath').value = '';
+      $('codeEditor').value = '';
+      currentEditingSha = null;
+      $('editorPath').focus();
+    }
+
+    async function saveEditorFile() {
+      const path = $('editorPath').value.trim().replace(/^\/+/, '');
+      const content = $('codeEditor').value;
+      if (!path) {
+        showStatus('Masukkan nama file terlebih dahulu (contoh: tentang.html).', 'err');
+        return;
+      }
+      const cfg = getConfig();
+      try {
+        showStatus(`Menyimpan ${path}...`, 'info');
+        const sha = currentEditingSha || await getFileSha(path);
+        const body = {
+          message: $('commitMsg').value.trim() || (sha ? `Update ${path}` : `Create ${path}`),
+          content: utf8ToBase64(content),
+          branch: cfg.branch
+        };
+        if (sha) body.sha = sha;
+
+        const res = await ghFetch(`contents/${path}`, {
+          method: 'PUT',
+          body: JSON.stringify(body)
+        });
+        currentEditingSha = res.content.sha;
+        $('commitMsg').value = '';
+        showStatus(`${path} berhasil disimpan & di-push ke GitHub!`, 'ok');
+        loadFiles();
+      } catch (e) {
+        showStatus(`Gagal menyimpan: ${e.message}`, 'err');
+      }
+    }
+
+    async function deleteFile(path, sha) {
+      if (!confirm(`Yakin ingin menghapus ${path} dari GitHub?`)) return;
+      const cfg = getConfig();
+      try {
+        await ghFetch(`contents/${path}`, {
+          method: 'DELETE',
+          body: JSON.stringify({
+            message: `Delete ${path} via Self-Evolving Web`,
+            sha,
+            branch: cfg.branch
+          })
+        });
+        showStatus(`${path} berhasil dihapus.`, 'ok');
+        loadFiles();
+      } catch (e) {
+        showStatus(`Gagal menghapus: ${e.message}`, 'err');
+      }
+    }
+
+    const dz = $('dropzone');
+    const fi = $('fileInput');
+
+    function handleFiles(files) {
+      selectedFiles = Array.from(files);
+      $('selectedInfo').textContent = `${selectedFiles.length} file dipilih: ${selectedFiles.map(f => f.name).join(', ')}`;
+      $('uploadBtn').disabled = selectedFiles.length === 0;
+    }
+
+    fi.addEventListener('change', e => handleFiles(e.target.files));
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault();
+      dz.classList.remove('dragover');
+      handleFiles(e.dataTransfer.files);
+    });
+
+    loadSavedConfig();
+  </script>
+</body>
+</html>
